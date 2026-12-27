@@ -343,6 +343,15 @@ function laptop(x,y,u){R(x,y,100,62,'#2a2d38');for(let i=0;i<23;i++){const h=(i*
 function hand(x,y,c,snap){const sk=c.skin,sh=c.sh;R(x+4,y+30,18,26,sk);R(x+2,y+52,22,20,c.top);R(x,y+18,26,18,sk);
  for(let i=0;i<2;i++){R(x+16+i*5,y+20+i*4,8,8,sh)}
  if(!snap){R(x+2,y,7,22,sk);R(x+9,y+4,6,16,sh);L(x+24,y+32,x+10,y+4,sk,6)}else{R(x+2,y+14,8,10,sh);R(x+24,y+2,7,26,sk);R(x-2,y+10,6,14,sk)}}
+/* Guanto Admin: disegno originale (acciaio, tasto DEL, circuiti verdi) */
+function glove(x,y,snap,u){const M='#4b5668',D='#252b37',H='#8d9ab0',N=(u*8|0)%2?'#7dff4d':'#35e0ff';
+ const seg=(a,b,w,h)=>{R(x+a-1,y+b-1,w+2,h+2,D);R(x+a,y+b,w,h,M);R(x+a,y+b,w,2,H)};
+ seg(2,44,24,14);R(x+4,y+50,20,2,N);
+ seg(0,18,28,26);
+ if(!snap){seg(2,0,7,18);seg(10,5,7,13);L(x+25,y+32,x+10,y+4,M,6);R(x+8,y+3,5,4,H)}
+ else{seg(24,0,7,20);seg(-6,10,7,14);seg(2,13,9,7)}
+ seg(6,23,17,15);T('DEL',x+6,y+27,N,1);
+ for(let i=0;i<3;i++){R(x+4+i*8,y+40,4,2,N)}}
 function flex(n){const names=['[IMG: laptop_4000_01.jpg]','[IMG: spec_sheet.png]','[IMG: rgb_flex_04.jpg]'];return names[n]}
 function s8(u){bg('#12151c','#222836',u);
  if(u<5){counter('GIORNO 23',W/2,10,'#cfd8e8',2);face('lor',18,26+((u*4|0)%2)*2,128,'goof',u);laptop(32,142,u);
@@ -360,7 +369,7 @@ function s8(u){bg('#12151c','#222836',u);
   if(u<16){for(const [x,c] of [[56,'#7ddc6a'],[328,'#ff6b6b']])if((u*5|0)%2){L(x-20,160,x-10,150,c,2);L(x,162,x,148,c,2);L(x+20,160,x+10,150,c,2)}}
   return}
  if(u<25){const s=u-20,gone=k=>LOGS.find(l=>l[0]===k)[1];
-  face('ral',4,34,128,u<20?'angry':'smug',u);hand(128,u<18.6?150-(u-18)*130:72,CH.ral,u>=20);
+  face('ral',4,34,128,u<20?'angry':'smug',u);glove(128,u<18.6?150-(u-18)*130:72,u>=20,u);if(u<20&&u>18.8){for(let i=0;i<6;i++){const an=u*5+i;R(141+Math.cos(an)*30,100+Math.sin(an)*38,2,2,'#7dff4d')}}
   panel(178,6,200,204,null,'#aab4c8','#141823');let n=0;for(const [,t] of LOGS)if(u>=t)n++;
   T(`GAME GROUP  ${6-n}/6`,278,12,n===6?'#ff6b6b':'#cfd8e8',1,1);
   ORDER.forEach((k,i)=>{const y=24+i*19,d=u-gone(k);if(d<0){icon(k,186,y);T(sn(k),208,y+5,CH[k].c)}else if(d<.7)for(let j=0;j<30;j++)R(186+rnd(j+i*40)*100+d*60*rnd(j),y+rnd(j+3)*16-d*26*rnd(j+7),2,2,j%3?CH[k].c:'#c9a0ff')});
@@ -430,7 +439,7 @@ function build(){
  for(let x=0,j=0;x<5;x+=.14,j++)note(x,[72,79,84,91][j%4],.1,.022,'sawtooth',{lp:3000});
  ping(6,500,.14);ping(9.5,420,.16);
  [11.3,12.2,13,13.7,14.4].forEach((x,j)=>ping(x,j%2?620:470,.1));keys(11.5,4.4,.13);keys(11.7,4.2,.17);for(let x=11;x<16;x+=.5)beat(x);ping(16.3,330,.15);
- ping(18.6,1000);add(18.7,1.2,a=>osc(a,1.25,'sine',200,.08,{to:1600,a:1}));
+ ping(18.6,1000);[0,.1,.2,.3].forEach((x,j)=>add(18.6+x,.12,a=>{osc(a,.11,'square',hz(64+j*5),.08);noise(a,.05,.15,'highpass',3000)}));add(18.7,1.2,a=>osc(a,1.25,'sine',200,.08,{to:1600,a:1}));
  add(20,2,a=>{noise(a,.06,.8,'highpass',1800,{r:.05});[523,1397,2217,3322,4699].forEach((f,j)=>osc(a,1.6-j*.2,'triangle',f,.09,{r:1.4-j*.2}));osc(a,.9,'sine',110,.5,{to:28,r:.7});noise(a+.05,1.6,.2,'bandpass',6000,{to:300,q:2})});
  LOGS.forEach(([k,x],j)=>add(x,.12,a=>{osc(a,.11,'square',hz(70-j*3),.1,{to:hz(58-j*3)})}));
  pad(22.5,6,38,.09,'sine');pad(25,3.6,45,.04,'triangle');note(26,50,2.4,.08,'sine',{a:.05,r:1.5});
